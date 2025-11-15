@@ -1,0 +1,93 @@
+# LMS Configuration
+lms:
+  base_url: "https://your-lms-website.com"
+  login_page: "/login"
+  dashboard_page: "/dashboard"
+  session_timeout_minutes: 120
+  
+# Schedule Configuration
+schedule:
+  check_interval_seconds: 30
+  join_before_minutes: 5
+  check_frequency_cron: "0 */5 * * *"  # Every 5 minutes
+  consecutive_class_buffer_minutes: 2  # Buffer time between consecutive classes
+  stay_in_consecutive_classes: true   # Stay in class if next class is same course
+  
+# Browser Configuration
+browser:
+  headless: false
+  window_width: 1920
+  window_height: 1080
+  wait_timeout_seconds: 30
+  page_load_timeout_seconds: 60
+  
+# WebDriver Configuration
+webdriver:
+  port: 4444
+  browser_name: "chrome"
+  chrome_options:
+    - "--no-sandbox"
+    - "--disable-dev-shm-usage"
+    - "--disable-gpu"
+    - "--disable-extensions"
+    
+# Notification Settings
+notifications:
+  desktop_enabled: true
+  email_enabled: false
+  webhook_enabled: false
+  
+# Email Configuration (if enabled)
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  username: ""
+  password: ""
+  from_address: ""
+  to_addresses: []
+  
+# Webhook Configuration (if enabled)
+webhook:
+  url: ""
+  timeout_seconds: 10
+  
+# Logging Configuration
+logging:
+  level: "info"
+  file_path: "logs/attendance.log"
+  max_file_size_mb: 10
+  max_files: 5
+  console_output: true
+  
+# Course Schedule
+courses:
+  - code: "CS101"
+    name: "Introduction to Computer Science"
+    schedule:
+      - day: "Monday"
+        time: "10:00"
+        duration_minutes: 60
+      - day: "Tuesday"
+        time: "10:00"
+        duration_minutes: 60
+      - day: "Wednesday"
+        time: "10:00"
+        duration_minutes: 60
+      - day: "Thursday"
+        time: "10:00"
+        duration_minutes: 60
+      - day: "Friday"
+        time: "10:00"
+        duration_minutes: 60
+  - code: "CS101-LAB"
+    name: "Computer Science Lab"
+    schedule:
+      - day: "Wednesday"
+        time: "11:00"
+        duration_minutes: 120
+  - code: "MATH201"
+    name: "Advanced Mathematics"
+    schedule:
+      - day: "Tuesday"
+        time: "11:00"
+        duration_minutes: 60

@@ -1,0 +1,72 @@
+[package]
+name = "class-attendance-agent"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Automated agent for logging into and joining online classes"
+
+[[bin]]
+name = "attendance-agent"
+path = "src/main.rs"
+
+[dependencies]
+# Web automation
+thirtyfour = "0.31.0"
+tokio = { version = "1.35", features = ["full"] }
+
+# Configuration and serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+config = "0.13"
+
+# Time and scheduling
+chrono = { version = "0.4", features = ["serde"] }
+cron = "0.12"
+
+# Logging
+log = "0.4"
+env_logger = "0.10"
+flexi_logger = "0.27"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async utilities
+futures = "0.3"
+async-trait = "0.1"
+
+# Environment variables
+dotenvy = "0.15"
+
+# Notifications (simplified)
+notify-rust = { version = "4", optional = true }
+
+# HTTP client (for API calls if needed)
+reqwest = { version = "0.11", features = ["json"] }
+
+# CLI arguments
+clap = { version = "4.4", features = ["derive"] }
+
+# File system operations
+walkdir = "2.4"
+
+# System tray (optional for GUI)
+tray-icon = { version = "0.13", optional = true }
+
+[features]
+default = []
+desktop-notifications = ["notify-rust"]
+gui = ["tray-icon", "desktop-notifications"]
+
+[dev-dependencies]
+tempfile = "3.8"
+mockall = "0.11"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

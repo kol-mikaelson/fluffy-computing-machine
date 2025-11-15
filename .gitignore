@@ -1,0 +1,55 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots and debug files
+screenshots/
+debug_*.png
+*.png
+
+# Configuration backups
+config/config.yaml.bak
+config/*.bak
+
+# Temporary files
+tmp/
+temp/
+
+# ChromeDriver
+chromedriver*
+geckodriver*
+
+# Build artifacts
+*.d
+*.o
+*.so
+*.dll
+*.exe
+
+# Documentation build
+docs/build/
+book/
+
+# Backup files
+*.bak
+*.backup
+*.old
